@@ -118,7 +118,8 @@ impl Interface {
                     });
 
                     // convert the highest address into number of bits
-                    high_address.map( |address| u128::BITS - address.leading_zeros())
+                    // address 0 still needs one bit
+                    high_address.map(|address| (u128::BITS - address.leading_zeros()).max(1))
                     }
                 }
             }
